@@ -1,0 +1,503 @@
+/* Main Container */
+.pin-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+}
+
+/* ==================== HEADER ==================== */
+.pin-header {
+  background: #ffffff;
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.logo-large {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  flex: 1;
+}
+
+.telecel-logo-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.telecel-circle-header {
+  width: 40px;
+  height: 40px;
+  background: #E13C3C;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(225, 60, 60, 0.3);
+}
+
+.telecel-t-header {
+  color: white;
+  font-size: 1.8rem;
+  font-weight: 700;
+  font-family: Arial, sans-serif;
+}
+
+.logo-telecel-header {
+  color: #E13C3C;
+  font-size: 1.8rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.back-btn {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  color: #333;
+  cursor: pointer;
+  padding: 0.5rem;
+  display: flex;
+  align-items: center;
+  transition: color 0.2s;
+}
+
+.back-btn:hover {
+  color: #E13C3C;
+}
+
+.menu-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 5px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.menu-line {
+  width: 24px;
+  height: 3px;
+  background: #333;
+  border-radius: 2px;
+}
+
+/* ==================== MAIN CONTENT ==================== */
+.pin-content {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem 1rem;
+}
+
+.pin-card {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  max-width: 500px;
+  width: 100%;
+  padding: 3rem 2.5rem;
+}
+
+.pin-title {
+  font-size: 1.75rem;
+  color: #1a1a1a;
+  margin-bottom: 1rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.pin-subtitle {
+  color: #666;
+  font-size: 0.95rem;
+  margin-bottom: 0.5rem;
+  text-align: center;
+}
+
+.pin-phone {
+  color: #E13C3C;
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+/* ==================== PIN INPUTS ==================== */
+.pin-inputs-wrapper {
+  position: relative;
+  margin-bottom: 1rem;
+}
+
+.pin-inputs-container {
+  margin-bottom: 1rem;
+}
+
+.pin-inputs {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.pin-box {
+  width: 60px;
+  height: 60px;
+  border: 2px solid #E13C3C;
+  border-radius: 8px;
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #333;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.pin-box[type="password"] {
+  font-size: 2rem;
+  letter-spacing: 0.5rem;
+}
+
+.pin-box:focus {
+  outline: none;
+  border-color: #C83232;
+  box-shadow: 0 0 0 3px rgba(225, 60, 60, 0.1);
+}
+
+.pin-box:disabled {
+  background-color: #f5f5f5;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* Eye Button for Show/Hide PIN */
+.eye-button {
+  position: absolute;
+  right: -40px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.3rem;
+  padding: 0.5rem;
+  transition: opacity 0.2s;
+}
+
+.eye-button:hover {
+  opacity: 0.7;
+}
+
+/* Forgot PIN Link */
+.forgot-pin {
+  text-align: center;
+  color: #E13C3C;
+  font-size: 0.9rem;
+  cursor: pointer;
+  margin-bottom: 1.5rem;
+  transition: color 0.2s;
+}
+
+.forgot-pin:hover {
+  color: #C83232;
+  text-decoration: underline;
+}
+
+/* ==================== SUBMIT BUTTON ==================== */
+.submit-button {
+  width: 100%;
+  padding: 1rem;
+  background: #e0e0e0;
+  color: #999;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: not-allowed;
+  transition: all 0.2s;
+}
+
+.submit-button:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.submit-button.active {
+  background: #E13C3C;
+  color: white;
+  cursor: pointer;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+  box-shadow: 0 4px 12px rgba(225, 60, 60, 0.3);
+}
+
+.submit-button.active:hover {
+  background: #C83232;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(225, 60, 60, 0.4);
+}
+
+.submit-button.active:active {
+  transform: translateY(0);
+}
+
+/* ==================== ATTEMPT WARNING ==================== */
+.attempt-warning {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: #FFF5F3;
+  border: 1px solid #FFD4CC;
+  border-radius: 8px;
+  padding: 12px;
+  margin-top: 16px;
+  animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.warning-icon {
+  font-size: 1.2rem;
+}
+
+.warning-text {
+  font-size: 0.9rem;
+  color: #D43D0E;
+  font-weight: 500;
+}
+
+/* ==================== PROCESSING SCREEN ==================== */
+.processing-card {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  max-width: 500px;
+  width: 100%;
+  padding: 3rem 2.5rem;
+  text-align: center;
+}
+
+.spinner-container {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 2rem;
+}
+
+/* Telecel Spinner */
+.telecel-spinner {
+  width: 60px;
+  height: 60px;
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid #E13C3C;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.processing-title {
+  font-size: 1.75rem;
+  color: #E13C3C;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+
+.processing-subtitle {
+  color: #666;
+  font-size: 0.95rem;
+}
+
+/* ==================== ERROR MODAL ==================== */
+.error-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  padding: 20px;
+  animation: fadeIn 0.2s ease-out;
+}
+
+.error-modal-content {
+  background: white;
+  border-radius: 20px;
+  padding: 40px 30px;
+  max-width: 400px;
+  width: 100%;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  text-align: center;
+  animation: slideUp 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(30px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.error-modal-icon {
+  font-size: 64px;
+  margin-bottom: 20px;
+  animation: bounce 0.5s ease-out;
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.error-modal-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: #d32f2f;
+  margin-bottom: 15px;
+}
+
+.error-modal-message {
+  font-size: 16px;
+  color: #333;
+  margin-bottom: 30px;
+  line-height: 1.5;
+}
+
+.error-modal-button {
+  background: #E13C3C;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 14px 40px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  width: 100%;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(225, 60, 60, 0.3);
+}
+
+.error-modal-button:hover {
+  background: #C83232;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(225, 60, 60, 0.4);
+}
+
+.error-modal-button:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 10px rgba(225, 60, 60, 0.3);
+}
+
+/* ==================== FOOTER ==================== */
+.pin-footer {
+  background: #E13C3C;
+  padding: 6.5rem 1rem;
+  text-align: center;
+  color: white;
+  font-size: 0.85rem;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Wave decoration */
+.pin-footer::before {
+  content: '';
+  position: absolute;
+  top: -50px;
+  left: 0;
+  right: 0;
+  height: 100px;
+  background: white;
+  border-radius: 0 0 50% 50%;
+  z-index: 0;
+}
+
+.pin-footer > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* ==================== MOBILE RESPONSIVE ==================== */
+@media (max-width: 600px) {
+  .pin-card {
+    padding: 2rem 1.5rem;
+  }
+
+  .pin-title {
+    font-size: 1.5rem;
+  }
+
+  .pin-box {
+    width: 50px;
+    height: 50px;
+    font-size: 1.3rem;
+  }
+
+  .pin-inputs {
+    gap: 0.75rem;
+  }
+
+  .eye-button {
+    right: -35px;
+    font-size: 1.2rem;
+  }
+
+  .processing-card {
+    padding: 2rem 1.5rem;
+  }
+
+  .processing-title {
+    font-size: 1.5rem;
+  }
+
+  .logo-telecel-header {
+    font-size: 1.5rem;
+  }
+
+  .telecel-circle-header {
+    width: 36px;
+    height: 36px;
+  }
+
+  .telecel-t-header {
+    font-size: 1.6rem;
+  }
+}

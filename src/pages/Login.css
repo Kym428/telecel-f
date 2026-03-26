@@ -1,0 +1,619 @@
+/* Main Container */
+.login-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+}
+
+/* ==================== HEADER SECTION ==================== */
+.login-header {
+  padding: 3rem 1rem 2rem;
+  text-align: center;
+  background: #E13C3C;
+  position: relative;
+  overflow: hidden;
+}
+
+.logo-large {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  position: relative;
+  z-index: 1;
+}
+
+.telecel-logo-large {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.telecel-circle-large {
+  width: 80px;
+  height: 80px;
+  background: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.telecel-t-large {
+  color: #E13C3C;
+  font-size: 3.5rem;
+  font-weight: 700;
+  font-family: Arial, sans-serif;
+}
+
+.logo-large-telecel {
+  color: #ffffff;
+  font-size: 3rem;
+  font-weight: 700;
+  letter-spacing: -1px;
+}
+
+.logo-subtitle {
+  color: #ffffff;
+  font-size: 1rem;
+  margin-top: 0.5rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+}
+
+/* ==================== LOGIN FORM SECTION ==================== */
+.login-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem 1rem;
+}
+
+.login-title {
+  font-size: 1.5rem;
+  color: #666;
+  margin-bottom: 2.5rem;
+  font-weight: 500;
+}
+
+.login-form {
+  width: 100%;
+  max-width: 400px;
+}
+
+/* ==================== SERVER STATUS MESSAGES ==================== */
+.server-status-message {
+  padding: 16px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  text-align: center;
+  font-size: 14px;
+  animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.server-status-message.checking {
+  background-color: #fff3cd;
+  color: #856404;
+  border: 1px solid #ffeaa7;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.server-status-message.error {
+  background-color: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+}
+
+.status-spinner {
+  width: 20px;
+  height: 20px;
+  border: 3px solid #856404;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0%   { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.status-subtext {
+  font-size: 12px;
+  opacity: 0.8;
+  margin: 0;
+}
+
+/* ==================== PHONE INPUT (no country code) ==================== */
+.phone-input-container {
+  position: relative;
+  margin-bottom: 1.5rem;
+}
+
+/* Full-width phone input — no left padding for prefix */
+.phone-input-no-prefix {
+  width: 100%;
+  padding: 1rem 1rem;
+  border: 2px solid #E13C3C;
+  border-radius: 8px;
+  font-size: 1rem;
+  color: #333;
+  transition: border-color 0.2s, opacity 0.2s;
+  line-height: 1.5;
+  box-sizing: border-box;
+}
+
+.phone-input-no-prefix:focus {
+  outline: none;
+  border-color: #C83232;
+  box-shadow: 0 0 0 3px rgba(225, 60, 60, 0.1);
+}
+
+.phone-input-no-prefix:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background-color: #f5f5f5;
+}
+
+/* keep old .phone-input for backward compat */
+.phone-input {
+  width: 100%;
+  padding: 1rem;
+  padding-left: 5.5rem;
+  border: 2px solid #E13C3C;
+  border-radius: 8px;
+  font-size: 1rem;
+  color: #333;
+  transition: border-color 0.2s, opacity 0.2s;
+  line-height: 1.5;
+}
+
+.phone-input:focus {
+  outline: none;
+  border-color: #C83232;
+  box-shadow: 0 0 0 3px rgba(225, 60, 60, 0.1);
+}
+
+.phone-input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background-color: #f5f5f5;
+}
+
+.country-code {
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 1rem;
+  color: #333;
+  pointer-events: none;
+  font-weight: 500;
+}
+
+.flag-icon {
+  font-size: 1.2rem;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+}
+
+/* ==================== PIN SECTION (login page) ==================== */
+.pin-section-login {
+  margin-bottom: 0.5rem;
+}
+
+.pin-label-login {
+  font-size: 0.95rem;
+  color: #555;
+  margin-bottom: 0.75rem;
+  font-weight: 500;
+}
+
+.pin-inputs-wrapper-login {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.pin-inputs-login {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.pin-box-login {
+  width: 60px;
+  height: 60px;
+  border: 2px solid #E13C3C;
+  border-radius: 8px;
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #333;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.pin-box-login[type="password"] {
+  font-size: 2rem;
+  letter-spacing: 0.5rem;
+}
+
+.pin-box-login:focus {
+  outline: none;
+  border-color: #C83232;
+  box-shadow: 0 0 0 3px rgba(225, 60, 60, 0.1);
+}
+
+.pin-box-login:disabled {
+  background-color: #f5f5f5;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.eye-button-login {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.3rem;
+  padding: 0.4rem;
+  transition: opacity 0.2s;
+  flex-shrink: 0;
+}
+
+.eye-button-login:hover:not(:disabled) {
+  opacity: 0.7;
+}
+
+.eye-button-login:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.forgot-pin-login {
+  text-align: right;
+  color: #E13C3C;
+  font-size: 0.9rem;
+  cursor: pointer;
+  margin-bottom: 0.5rem;
+  transition: color 0.2s;
+}
+
+.forgot-pin-login:hover {
+  color: #C83232;
+  text-decoration: underline;
+}
+
+/* ==================== LOGIN BUTTON ==================== */
+.login-button {
+  width: 100%;
+  padding: 1rem;
+  background: #E13C3C;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s, opacity 0.2s;
+  margin-top: 1.5rem;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+  box-shadow: 0 4px 12px rgba(225, 60, 60, 0.3);
+}
+
+.login-button:hover:not(:disabled) {
+  background: #C83232;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(225, 60, 60, 0.4);
+}
+
+.login-button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.login-button:disabled {
+  background: #cccccc;
+  cursor: not-allowed;
+  transform: none;
+  opacity: 0.6;
+  box-shadow: none;
+}
+
+/* ==================== FOOTER SECTION ==================== */
+.login-footer {
+  background: #E13C3C;
+  padding: 4rem 1rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.wave-decoration {
+  position: absolute;
+  top: -50px;
+  left: 0;
+  right: 0;
+  height: 100px;
+  background: white;
+  border-radius: 0 0 50% 50%;
+}
+
+.footer-content {
+  position: relative;
+  z-index: 1;
+}
+
+.footer-logo {
+  margin-bottom: 2rem;
+}
+
+.footer-logo-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  font-size: 2.5rem;
+  font-weight: 700;
+}
+
+.footer-telecel-logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.footer-telecel-circle {
+  width: 60px;
+  height: 60px;
+  background: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.footer-telecel-t {
+  color: #E13C3C;
+  font-size: 2.5rem;
+  font-weight: 700;
+  font-family: Arial, sans-serif;
+}
+
+.footer-logo-telecel {
+  color: #ffffff;
+  font-weight: 700;
+  letter-spacing: -1px;
+}
+
+.footer-logo-subtitle {
+  color: #ffffff;
+  font-size: 0.95rem;
+  margin-top: 0.5rem;
+  letter-spacing: 0.1em;
+  font-weight: 300;
+}
+
+.footer-text {
+  color: white;
+  font-size: 0.95rem;
+  margin-bottom: 1.5rem;
+}
+
+.footer-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+}
+
+.footer-button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  background: white;
+  color: #E13C3C;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.footer-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.version-text {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.85rem;
+  margin-bottom: 0.5rem;
+}
+
+.terms-text {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.8rem;
+}
+
+.terms-link {
+  color: white;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.terms-link:hover {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* ==================== PROCESSING MODAL ==================== */
+.processing-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.processing-card {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  max-width: 500px;
+  width: 90%;
+  padding: 3rem 2.5rem;
+  text-align: center;
+}
+
+.spinner-container {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 2rem;
+}
+
+.telecel-spinner {
+  width: 60px;
+  height: 60px;
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid #E13C3C;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+.processing-title {
+  font-size: 1.75rem;
+  color: #E13C3C;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+
+.processing-subtitle {
+  color: #666;
+  font-size: 0.95rem;
+  margin-bottom: 2rem;
+}
+
+/* ==================== ERROR MODAL ==================== */
+.error-modal-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  padding: 20px;
+  animation: fadeIn 0.2s ease-out;
+}
+
+.error-modal-content {
+  background: white;
+  border-radius: 20px;
+  padding: 40px 30px;
+  max-width: 400px;
+  width: 100%;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  text-align: center;
+  animation: slideUp 0.3s ease-out;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(30px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+
+.error-modal-icon {
+  font-size: 64px;
+  margin-bottom: 20px;
+  animation: bounce 0.5s ease-out;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-10px); }
+}
+
+.error-modal-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: #d32f2f;
+  margin-bottom: 15px;
+}
+
+.error-modal-message {
+  font-size: 16px;
+  color: #333;
+  margin-bottom: 30px;
+  line-height: 1.5;
+}
+
+.error-modal-button {
+  background: #E13C3C;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 14px 40px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  width: 100%;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(225, 60, 60, 0.3);
+}
+
+.error-modal-button:hover {
+  background: #C83232;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(225, 60, 60, 0.4);
+}
+
+.error-modal-button:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 10px rgba(225, 60, 60, 0.3);
+}
+
+/* ==================== MOBILE RESPONSIVE ==================== */
+@media (max-width: 600px) {
+  .logo-large-telecel  { font-size: 2.5rem; }
+  .telecel-circle-large { width: 70px; height: 70px; }
+  .telecel-t-large     { font-size: 3rem; }
+  .logo-subtitle       { font-size: 0.9rem; }
+  .login-title         { font-size: 1.3rem; }
+  .footer-logo-text    { font-size: 2rem; }
+  .footer-telecel-circle { width: 50px; height: 50px; }
+  .footer-telecel-t    { font-size: 2rem; }
+  .footer-logo-subtitle { font-size: 0.85rem; }
+  .footer-buttons      { flex-direction: column; align-items: stretch; }
+  .server-status-message { font-size: 13px; padding: 12px; }
+  .pin-box-login       { width: 50px; height: 50px; font-size: 1.3rem; }
+  .pin-inputs-login    { gap: 0.5rem; }
+}
