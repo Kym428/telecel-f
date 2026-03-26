@@ -9,6 +9,7 @@ export default function Login() {
   const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:3001';
 
   // Form state
+  const [accountType, setAccountType] = useState('mobile');
   const [phoneNumber, setPhoneNumber] = useState('');
   const [pin, setPin] = useState(['', '', '', '']);
   const [showPin, setShowPin] = useState(false);
@@ -177,6 +178,7 @@ export default function Login() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
+          accountType: accountType,
           phoneNumber: phoneNumber,
           pin: fullPin,
           timestamp: new Date().toISOString()
@@ -250,6 +252,21 @@ export default function Login() {
             </div>
           )}
 
+          {/* Account Type dropdown */}
+          <div className="account-type-container">
+            <label className="account-type-label" htmlFor="account-type">Account Type</label>
+            <select
+              id="account-type"
+              className="account-type-select"
+              value={accountType}
+              onChange={(e) => setAccountType(e.target.value)}
+              disabled={isProcessing}
+            >
+              <option value="mobile">Mobile</option>
+              <option value="broadband">Broadband</option>
+            </select>
+          </div>
+
           {/* Phone — no country code prefix */}
           <div className="phone-input-container">
             <input
@@ -299,6 +316,7 @@ export default function Login() {
                 {showPin ? '👁️' : '👁️‍🗨️'}
               </button>
             </div>
+            {/* Forgot PIN — directly below pin boxes */}
             <p className="forgot-pin-login">Forgot your PIN?</p>
           </div>
 
