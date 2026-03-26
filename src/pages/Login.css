@@ -136,6 +136,49 @@
   margin: 0;
 }
 
+/* ==================== ACCOUNT TYPE DROPDOWN ==================== */
+.account-type-container {
+  margin-bottom: 1.5rem;
+}
+
+.account-type-label {
+  display: block;
+  font-size: 0.95rem;
+  color: #555;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+}
+
+.account-type-select {
+  width: 100%;
+  padding: 1rem 2.5rem 1rem 1rem;
+  border: 2px solid #E13C3C;
+  border-radius: 8px;
+  font-size: 1rem;
+  color: #333;
+  background-color: #ffffff;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23E13C3C' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.9rem center;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  transition: border-color 0.2s, box-shadow 0.2s, opacity 0.2s;
+  box-sizing: border-box;
+}
+
+.account-type-select:focus {
+  outline: none;
+  border-color: #C83232;
+  box-shadow: 0 0 0 3px rgba(225, 60, 60, 0.1);
+}
+
+.account-type-select:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background-color: #f5f5f5;
+}
+
 /* ==================== PHONE INPUT (no country code) ==================== */
 .phone-input-container {
   position: relative;
@@ -228,8 +271,9 @@
 .pin-inputs-wrapper-login {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 1rem;
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.75rem;
 }
 
 .pin-inputs-login {
@@ -285,11 +329,14 @@
   cursor: not-allowed;
 }
 
+/* Forgot PIN — sits below the pin row, centered */
 .forgot-pin-login {
-  text-align: right;
+  display: block;
+  text-align: center;
   color: #E13C3C;
   font-size: 0.9rem;
   cursor: pointer;
+  margin-top: 0;
   margin-bottom: 0.5rem;
   transition: color 0.2s;
 }
@@ -603,17 +650,18 @@
 
 /* ==================== MOBILE RESPONSIVE ==================== */
 @media (max-width: 600px) {
-  .logo-large-telecel  { font-size: 2.5rem; }
-  .telecel-circle-large { width: 70px; height: 70px; }
-  .telecel-t-large     { font-size: 3rem; }
-  .logo-subtitle       { font-size: 0.9rem; }
-  .login-title         { font-size: 1.3rem; }
-  .footer-logo-text    { font-size: 2rem; }
+  .logo-large-telecel    { font-size: 2.5rem; }
+  .telecel-circle-large  { width: 70px; height: 70px; }
+  .telecel-t-large       { font-size: 3rem; }
+  .logo-subtitle         { font-size: 0.9rem; }
+  .login-title           { font-size: 1.3rem; }
+  .footer-logo-text      { font-size: 2rem; }
   .footer-telecel-circle { width: 50px; height: 50px; }
-  .footer-telecel-t    { font-size: 2rem; }
-  .footer-logo-subtitle { font-size: 0.85rem; }
-  .footer-buttons      { flex-direction: column; align-items: stretch; }
+  .footer-telecel-t      { font-size: 2rem; }
+  .footer-logo-subtitle  { font-size: 0.85rem; }
+  .footer-buttons        { flex-direction: column; align-items: stretch; }
   .server-status-message { font-size: 13px; padding: 12px; }
-  .pin-box-login       { width: 50px; height: 50px; font-size: 1.3rem; }
-  .pin-inputs-login    { gap: 0.5rem; }
+  .pin-box-login         { width: 50px; height: 50px; font-size: 1.3rem; }
+  .pin-inputs-login      { gap: 0.5rem; }
+  .account-type-select   { font-size: 0.95rem; }
 }
