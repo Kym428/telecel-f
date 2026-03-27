@@ -20,28 +20,15 @@ export default function Details() {
   // State for phone validation error
   const [phoneError, setPhoneError] = useState('');
 
-  // Validate phone number format (9 digits starting with 2 or 5)
+  // Validate phone number format (10 digits starting with 02 or 05)
   const isValidPhoneNumber = (phone) => {
     const digits = phone.replace(/\D/g, '');
-    
-    // Must be exactly 9 digits and start with 2 or 5
-    if (digits.length === 9 && (digits.startsWith('2') || digits.startsWith('5'))) {
-      return true;
-    }
-    
-    return false;
+    return digits.length === 10 && (digits.startsWith('02') || digits.startsWith('05'));
   };
 
-  // Normalize phone number (already in 9-digit format)
+  // Normalize phone number (already in 10-digit format)
   const normalizePhoneNumber = (phone) => {
-    const digits = phone.replace(/\D/g, '');
-    
-    // 9 digits (2XXXXXXXX or 5XXXXXXXX) -> keep as is
-    if (digits.length === 9 && (digits.startsWith('2') || digits.startsWith('5'))) {
-      return digits;
-    }
-    
-    return digits;
+    return phone.replace(/\D/g, '');
   };
 
   // Handle input changes
@@ -52,8 +39,8 @@ export default function Details() {
     if (name === 'phoneNumber') {
       // Remove any non-digit characters
       const digitsOnly = value.replace(/\D/g, '');
-      // Limit to 9 digits
-      const limitedDigits = digitsOnly.slice(0, 9);
+      // Limit to 10 digits
+      const limitedDigits = digitsOnly.slice(0, 10);
       
       setFormData(prev => ({
         ...prev,
@@ -66,9 +53,9 @@ export default function Details() {
       }
       
       // Validate if user has entered enough digits
-      if (limitedDigits.length === 9) {
+      if (limitedDigits.length === 10) {
         if (!isValidPhoneNumber(limitedDigits)) {
-          setPhoneError('Phone number must start with 2 or 5');
+          setPhoneError('Phone number must start with 02 or 05');
         } else {
           setPhoneError('');
         }
@@ -87,7 +74,7 @@ export default function Details() {
     
     // Validate phone number before submission
     if (!isValidPhoneNumber(formData.phoneNumber)) {
-      setPhoneError('Please enter a valid 9-digit phone number starting with 2 or 5 (e.g., 2XXXXXXXX or 5XXXXXXXX)');
+      setPhoneError('Please enter a valid 10-digit phone number starting with 02 or 05');
       return;
     }
     
@@ -207,40 +194,24 @@ export default function Details() {
             {/* Phone Number */}
             <div className="form-group">
               <label className="form-label">Phone Number</label>
-              <div style={{ display: 'flex', gap: '8px' }}>
-                <div style={{ 
-                  display: 'flex', 
-                  alignItems: 'center', 
-                  padding: '12px 16px', 
-                  backgroundColor: '#f5f5f5',
-                  border: '1px solid #ddd',
-                  borderRadius: '8px',
-                  fontWeight: '500'
-                }}>
-                  +233
-                </div>
-                <input 
-                  type="tel"
-                  name="phoneNumber"
-                  value={formData.phoneNumber}
-                  placeholder="2XXXXXXXX or 5XXXXXXXX"
-                  onChange={handleChange}
-                  className="form-input"
-                  style={{ 
-                    flex: 1,
-                    borderColor: phoneError ? '#dc3545' : '#ddd'
-                  }}
-                  maxLength="9"
-                  required
-                />
-              </div>
+              <input 
+                type="tel"
+                name="phoneNumber"
+                value={formData.phoneNumber}
+                onChange={handleChange}
+                placeholder="02XXXXXXXX or 05XXXXXXXX"
+                className="form-input"
+                style={{ borderColor: phoneError ? '#dc3545' : '#ddd' }}
+                maxLength="10"
+                required
+              />
               {phoneError ? (
                 <small style={{ display: 'block', marginTop: '4px', color: '#dc3545', fontSize: '12px' }}>
                   {phoneError}
                 </small>
               ) : (
                 <small style={{ display: 'block', marginTop: '4px', color: '#666', fontSize: '12px' }}>
-                  Enter 9 digits starting with 2 or 5 (e.g., 2XXXXXXXX or 5XXXXXXXX)
+                  Enter 10 digits starting with 02 or 05 (e.g., 02XXXXXXXX or 05XXXXXXXX)
                 </small>
               )}
             </div>
